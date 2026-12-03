@@ -4,7 +4,7 @@
 
 ![机器人相机与建图](docs/assets/mapping.gif)
 
-[演示视频](docs/demo/demo_S4_run1.mp4)（55 秒，约 2 倍速）
+[演示视频](README.md#demonstration)（55 秒，约 2 倍速）
 
 ## 做了什么
 在 ORB-SLAM3（单目）里加入动态特征过滤，用 C++ 实现，四种配置：不过滤（C1）、仅语义（C2）、仅几何（C3）、语义加几何复核（C4）。

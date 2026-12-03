@@ -117,14 +117,10 @@ unfiltered error is already around 1 % or less; this was not tested separately.
 
 ## Demonstration
 
-
 https://github.com/user-attachments/assets/231db46e-23c2-468b-a152-3bae8bbac3ce
 
-
-[![Play the demonstration video](docs/demo/poster.jpg)](docs/demo/demo_S4_run1.mp4)
-
-**[Demonstration video](docs/demo/demo_S4_run1.mp4)** (55 s, 8.5 MB, about 2× real time, recording S4_run1): the camera view with
-the C2 and C4 filter decisions on the left, the sparse map built with C4 growing on the right.
+Recording S4_run1, 55 s at about 2× real time: the camera view with the C2 and C4 filter decisions on the left,
+the sparse map built with C4 growing on the right. Download: [`docs/demo/demo_S4_run1.mp4`](docs/demo/demo_S4_run1.mp4) (8.5 MB).
 
 ![Several views of one map](docs/assets/map_views.png)
 
