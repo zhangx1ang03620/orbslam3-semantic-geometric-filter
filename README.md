@@ -117,7 +117,10 @@ unfiltered error is already around 1 % or less; this was not tested separately.
 
 ## Demonstration
 
-**Video:** _link to be added_ — camera view with the C2/C4 filter decisions and the map growing.
+[![Play the demonstration video](docs/demo/poster.jpg)](docs/demo/demo_S4_run1.mp4)
+
+**[Demonstration video](docs/demo/demo_S4_run1.mp4)** (55 s, 8.5 MB, about 2× real time, recording S4_run1): the camera view with
+the C2 and C4 filter decisions on the left, the sparse map built with C4 growing on the right.
 
 ![Several views of one map](docs/assets/map_views.png)
 
@@ -212,7 +215,7 @@ The recorder only subscribes to the camera topic and never commands the motors.
 | Per-run metrics, TUM | [`results/tum/summary.csv`](results/tum/summary.csv) |
 | Exported sparse maps | [`results/maps/`](results/maps) |
 | Robot recordings and masks | _cloud folder link to be added_ |
-| Demonstration video | _link to be added_ |
+| Demonstration video | [`docs/demo/demo_S4_run1.mp4`](docs/demo/demo_S4_run1.mp4) |
 
 ## Repository layout
 

@@ -21,6 +21,7 @@ models/*
 *.onnx
 *.log
 *.mp4
+!docs/demo/*.mp4
 *.zip
 *.tgz
 car_recordings/
