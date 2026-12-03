@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+title: Semantic-Geometric Dynamic Feature Filtering in Monocular ORB-SLAM3
+message: If you use this software or data, please cite it as below.
+type: software
+authors:
+  - family-names: Zhang
+    given-names: Xiang
+repository-code: https://github.com/zhangx1ang03620/orbslam3-semantic-geometric-filter
+license: GPL-3.0
