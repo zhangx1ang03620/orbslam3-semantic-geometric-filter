@@ -1,0 +1,4 @@
+# instance mask generation (GPU recommended; used in Google Colab)
+ultralytics==8.4.224
+numpy>=1.24
+opencv-python>=4.6
