@@ -12,10 +12,17 @@ and testing on public sequences and on a small wheeled robot what each stage con
 **Course project** · Machine Learning in Robotics, ITMO University
 **Participants:** Xiang Zhang
 
+## Demonstration
+
+https://github.com/user-attachments/assets/231db46e-23c2-468b-a152-3bae8bbac3ce
+
+Recording S4_run1, 55 s at about 2× real time: the camera view with the C2 and C4 filter decisions on the left,
+the sparse map built with C4 growing on the right. Download: [`docs/demo/demo_S4_run1.mp4`](docs/demo/demo_S4_run1.mp4) (8.5 MB).
+
 ---
 
 ## Contents
-[Problem](#problem) · [Method](#method) · [Results](#results) · [Demonstration](#demonstration) ·
+[Demonstration](#demonstration) · [Problem](#problem) · [Method](#method) · [Results](#results) · [Maps](#sparse-maps) ·
 [Installation](#installation) · [Usage](#running-and-usage) · [Artifacts](#data-and-artifacts) ·
 [Layout](#repository-layout) · [Limitations](#limitations) · [References](#references)
 
@@ -115,12 +122,7 @@ a value in two of its five runs on each, so no claim is made. A possible explana
 is that moving objects cover few features in these recordings (about 6–9 % removed in S2) while the
 unfiltered error is already around 1 % or less; this was not tested separately.
 
-## Demonstration
-
-https://github.com/user-attachments/assets/231db46e-23c2-468b-a152-3bae8bbac3ce
-
-Recording S4_run1, 55 s at about 2× real time: the camera view with the C2 and C4 filter decisions on the left,
-the sparse map built with C4 growing on the right. Download: [`docs/demo/demo_S4_run1.mp4`](docs/demo/demo_S4_run1.mp4) (8.5 MB).
+## Sparse maps
 
 ![Several views of one map](docs/assets/map_views.png)
 
