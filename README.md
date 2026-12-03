@@ -1,5 +1,7 @@
 # Semantic–Geometric Dynamic Feature Filtering in Monocular ORB-SLAM3
 
+[![English](https://img.shields.io/badge/English-current-2ea44f?style=for-the-badge)](README.md) [![中文](https://img.shields.io/badge/%E4%B8%AD%E6%96%87-%E5%88%87%E6%8D%A2-lightgrey?style=for-the-badge)](README.zh-CN.md)
+
 Adapting the two-stage idea of DynaSLAM (semantic masks, then a geometric check) to monocular ORB-SLAM3,
 and testing on public sequences and on a small wheeled robot what each stage contributes.
 
