@@ -1,0 +1,97 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -55,6 +55,7 @@
+ 
+ add_library(${PROJECT_NAME} SHARED
+ src/System.cc
++src/DynamicFilter.cc
+ src/Tracking.cc
+ src/LocalMapping.cc
+ src/LoopClosing.cc
+--- a/src/Frame.cc
++++ b/src/Frame.cc
+@@ -17,6 +17,7 @@
+ */
+ 
+ #include "Frame.h"
++#include "DynamicFilter.h"
+ 
+ #include "G2oTypes.h"
+ #include "MapPoint.h"
+@@ -316,6 +317,9 @@
+ #endif
+ 
+ 
++    // 删除动态区域内的特征（DYN_MODE=off 时不改任何东西）
++    DynamicFilter::Instance().Apply(mvKeys, mDescriptors, imGray, mK, mDistCoef);
++
+     N = mvKeys.size();
+     if(mvKeys.empty())
+         return;
+--- a/Examples/Monocular/mono_tum.cc
++++ b/Examples/Monocular/mono_tum.cc
+@@ -20,10 +20,12 @@
+ #include<algorithm>
+ #include<fstream>
+ #include<chrono>
++#include<iomanip>
+ 
+ #include<opencv2/core/core.hpp>
+ 
+ #include<System.h>
++#include<DynamicFilter.h>
+ 
+ using namespace std;
+ 
+@@ -61,6 +63,20 @@
+     double t_resize = 0.f;
+     double t_track = 0.f;
+ 
++    ORB_SLAM3::DynamicFilter& dynFilter = ORB_SLAM3::DynamicFilter::Instance();
++    dynFilter.ConfigureFromEnv();
++    if(dynFilter.GetMode() != ORB_SLAM3::DynamicFilter::OFF && imageScale != 1.f)
++    {
++        cerr << "mask filtering does not support Camera.newWidth/newHeight resizing" << endl;
++        return 1;
++    }
++    // 逐帧记录：跟踪状态（2 为 OK）和过滤数量
++    ofstream frameLog("frames.csv");
++    frameLog << "index,timestamp,state,features,removed,track_ms,checked,restored,geo_ok" << endl;
++    frameLog << fixed;
++
++    bool everTracked = false;
++
+     // Main loop
+     cv::Mat im;
+     for(int ni=0; ni<nImages; ni++)
+@@ -105,6 +121,8 @@
+         std::chrono::monotonic_clock::time_point t1 = std::chrono::monotonic_clock::now();
+ #endif
+ 
++        dynFilter.SetFrame(vstrImageFilenames[ni], im.size());
++
+         // Pass the image to the SLAM system
+         SLAM.TrackMonocular(im,tframe);
+ 
+@@ -122,6 +140,11 @@
+         double ttrack= std::chrono::duration_cast<std::chrono::duration<double> >(t2 - t1).count();
+ 
+         vTimesTrack[ni]=ttrack;
++        const ORB_SLAM3::DynamicFilterStats stats = dynFilter.LastStats();
++        everTracked = everTracked || SLAM.GetTrackingState() == 2;
++        frameLog << ni << ',' << setprecision(6) << tframe << ',' << SLAM.GetTrackingState() << ','
++                 << stats.total << ',' << stats.removed << ',' << setprecision(3) << ttrack * 1e3 << ','
++                 << stats.checked << ',' << stats.restored << ',' << stats.geoOk << endl;
+ 
+         // Wait to load the next frame
+         double T=0;
+@@ -150,6 +173,9 @@
+ 
+     // Save camera trajectory
+     SLAM.SaveKeyFrameTrajectoryTUM("KeyFrameTrajectory.txt");
++    // 逐帧轨迹（最大的那张地图；时间戳单位为纳秒）。从未初始化时不能调用。
++    if(everTracked)
++        SLAM.SaveTrajectoryEuRoC("FrameTrajectory.txt");
+ 
+     return 0;
+ }

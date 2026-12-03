@@ -1,0 +1,32 @@
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env/
+.ipynb_checkpoints/
+
+# build products
+build/
+*.o
+*.so
+*.a
+
+# data, weights, logs and videos live outside the repository
+data/*
+!data/README.md
+models/*
+!models/README.md
+*.pt
+*.onnx
+*.log
+*.mp4
+*.zip
+*.tgz
+car_recordings/
+car_masks/
+
+# editors and OS
+.idea/
+.vscode/
+.DS_Store
