@@ -40,7 +40,7 @@ https://github.com/user-attachments/assets/231db46e-23c2-468b-a152-3bae8bbac3ce
 | C4 | 语义 + 几何 | 对掩码内的点做几何复核，保留静止的点 |
 
 ## 方法
-
+ 
 ![单帧真实数据上的处理流程](docs/assets/pipeline.png)
 
 过滤器运行在单目 `Frame` 构造函数内部，位于 ORB 提取之后、去畸变之前（[`src/dynfilter`](src/dynfilter)）。它只删除**当前帧**的特征点，已有的地图点不会被删除。
